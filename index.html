@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shreya Sankpal | Portfolio 🌊</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <nav id="navbar">
+    <div class="nav-container">
+      <div class="logo">SHREYA<span>.</span></div>
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#hero">Surface</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section id="hero" class="hero">
+    <div class="hero-text">
+      <p class="hero-greeting">Hello, I'm</p>
+      <h1 class="hero-name">Shreya Sankpal</h1>
+      <div class="hero-typewriter">
+        <span class="typewriter-text"></span><span class="cursor">|</span>
+      </div>
+      <div class="hero-actions">
+        <a href="#about" class="cta-button">Dive Into My Work 🌊</a>
+      </div>
+    </div>
+    <div class="hero-img-wrapper">
+      <div class="hero-ring">
+        <img src="shreya.png" alt="Shreya Sankpal" class="hero-photo" />
+      </div>
+    </div>
+  </section>
+
+  <!-- RESUME PREVIEW SECTION -->
+  <section id="resume-preview" class="resume-section">
+
+    <!-- Trigger Button -->
+    <div class="resume-btn-wrapper">
+      <button class="resume-toggle-btn" id="resumeToggleBtn" onclick="toggleResume()">
+        <span class="btn-icon">📄</span>
+        <span class="btn-text">View My Resume</span>
+        <span class="btn-arrow" id="resumeArrow">↓</span>
+      </button>
+    </div>
+
+    <!-- Collapsible Resume Card -->
+    <div class="resume-card-wrapper" id="resumeCard">
+      <div class="resume-card">
+
+        <!-- Card Header -->
+        <div class="resume-card-header">
+          <span class="resume-card-title">📋 Shreya Sankpal — Resume</span>
+          <button class="resume-close-btn" onclick="toggleResume()">✕</button>
+        </div>
+
+        <!-- Resume Image (clickable for fullscreen) -->
+        <div class="resume-img-container">
+          <img src="resume.png" alt="Shreya Sankpal Resume" class="resume-img" onclick="openLightbox()"
+            title="Click to view fullscreen" />
+          <div class="resume-zoom-hint">🔍 Click image to zoom fullscreen</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Lightbox Overlay -->
+    <div class="lightbox-overlay" id="lightboxOverlay" onclick="closeLightbox()">
+      <div class="lightbox-content">
+        <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+        <img src="resume.png" alt="Resume Fullscreen" class="lightbox-img" />
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section id="about" class="section reveal">
+    <h2 class="section-title">About Me</h2>
+    <div class="about-card glowing-card">
+
+      <p class="about-text">
+        Hi! I'm Shreya Shrikrishna Sankpal, a passionate Computer Engineering
+        student currently in my 1st year, 2nd semester at MIT Academy of Engineering,
+        Alandi. I have a strong foundation in Python and a deep curiosity for
+        technology, software development, and problem-solving. I love turning
+        ideas into reality through code.
+      </p>
+    </div>
+  </section>
+
+  <!-- EDUCATION SECTION -->
+  <section id="education" class="section">
+    <h2 class="section-title">Education</h2>
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="drop-marker"></div>
+        <div class="timeline-content glowing-card">
+          <h3>🎓 B.Tech Computer Engineering</h3>
+          <p class="institution">MIT Academy of Engineering, Alandi</p>
+          <p class="date">2024–2028 | 1st Year, 2nd Semester | Pursuing</p>
+        </div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="drop-marker"></div>
+        <div class="timeline-content glowing-card">
+          <h3>🏫 12th (HSC)</h3>
+          <p class="institution">Air Force School Hebbal, Bangalore</p>
+          <p class="date">Completed</p>
+        </div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="drop-marker"></div>
+        <div class="timeline-content glowing-card">
+          <h3>🏫 10th (SSC)</h3>
+          <p class="institution">Air Force School Hebbal, Bangalore</p>
+          <p class="date">Completed</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS SECTION -->
+  <section id="skills" class="section">
+    <h2 class="section-title">Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <span class="skill-icon">🐍</span>
+        <div class="skill-info">
+          <h3>Python</h3>
+          <p>Intermediate</p>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <span class="skill-icon">🌐</span>
+        <div class="skill-info">
+          <h3>HTML</h3>
+          <p>Beginner</p>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <span class="skill-icon">🎨</span>
+        <div class="skill-info">
+          <h3>CSS</h3>
+          <p>Beginner</p>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <span class="skill-icon">🔀</span>
+        <div class="skill-info">
+          <h3>Git & GitHub</h3>
+          <p>Beginner</p>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <span class="skill-icon">💻</span>
+        <div class="skill-info">
+          <h3>C</h3>
+          <p>Beginner</p>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <span class="skill-icon">🧠</span>
+        <div class="skill-info">
+          <h3>Problem Solving</h3>
+          <p>Core Strength</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS SECTION -->
+  <section id="certifications" class="section">
+    <h2 class="section-title">Certifications</h2>
+    <div class="cert-grid">
+
+      <!-- CARD 1: TKN -->
+      <div class="cert-card">
+        <div class="cert-inner">
+
+          <div class="cert-front">
+            <img src="TKN.jpg" alt="C Programming Bootcamp Certificate" />
+            <div class="cert-front-label">Hover to see details</div>
+          </div>
+
+          <div class="cert-back">
+            <div class="cert-back-content">
+              <span class="cert-icon">🏅</span>
+              <h3>2-Days C Programming Bootcamp</h3>
+              <p class="cert-issuer">The Knowledge Network (TKN)</p>
+              <p class="cert-date">📅 11th & 12th November</p>
+              <p class="cert-desc">
+                Core programming concepts, hands-on coding
+                and logical problem-solving in C language.
+              </p>
+              <span class="cert-badge">✅ Certificate of Participation</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- CARD 2: contest -->
+      <div class="cert-card">
+        <div class="cert-inner">
+
+          <div class="cert-front">
+            <img src="contest.png" alt="GFG X Nova Programming Contest Certificate" />
+            <div class="cert-front-label">Hover to see details</div>
+          </div>
+
+          <div class="cert-back">
+            <div class="cert-back-content">
+              <span class="cert-icon">🏆</span>
+              <h3>Programming Contest</h3>
+              <p class="cert-issuer">GFG X Nova</p>
+              <p class="cert-date">📅 12 November 2025</p>
+              <p class="cert-desc">
+                Participated in programming contest held at
+                MIT Academy of Engineering.
+              </p>
+              <span class="cert-badge">✅ Certificate of Participation</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact" class="section reveal">
+    <h2 class="section-title">Feel free to CONNECT </h2>
+    <div class="contact-container">
+      <div class="contact-card glowing-card">
+        <div class="contact-links">
+          <a href="mailto:sryasankpal0408@gmail.com" class="contact-item">
+            <span class="icon">📧</span> sryasankpal0408@gmail.com
+          </a>
+          <a href="https://www.linkedin.com/in/shreya-sankpal-272867382" target="_blank" class="contact-item">
+            <span class="icon">💼</span> LinkedIn
+          </a>
+          <a href="#" class="contact-item">
+            <span class="icon">🐙</span> GitHub
+          </a>
+        </div>
+
+        <form id="contact-form">
+          <div class="form-group">
+            <input type="text" placeholder="Name" required>
+          </div>
+          <div class="form-group">
+            <input type="email" placeholder="Email" required>
+          </div>
+          <div class="form-group">
+            <textarea rows="5" placeholder="Your Message" required></textarea>
+          </div>
+          <button type="submit" class="submit-btn">SEND</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2026 Shreya Sankpal | Built with 💙 from the Deep</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
