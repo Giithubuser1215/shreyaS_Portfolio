@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -31,6 +31,7 @@
         <li><a href="#education">Education</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#skills-tools">Skills</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </div>
@@ -74,12 +75,26 @@
         <!-- Card Header -->
         <div class="resume-card-header">
           <span class="resume-card-title">📋 Shreya Sankpal — Resume</span>
-          <button class="resume-close-btn" onclick="toggleResume()">✕</button>
+          <div class="resume-header-actions">
+            <!-- Download Dropdown -->
+            <div class="download-wrapper" id="downloadWrapper">
+              <button class="download-main-btn" id="downloadBtn" onclick="toggleDownloadMenu()" aria-haspopup="true" aria-expanded="false">
+                <span>⬇ Download</span>
+                <span class="dl-chevron" id="dlChevron">▾</span>
+              </button>
+              <ul class="download-menu" id="downloadMenu" role="menu">
+                <li role="menuitem"><button onclick="downloadResume('pdf')" class="dl-option"><span class="dl-fmt-icon">📄</span> PDF</button></li>
+                <li role="menuitem"><button onclick="downloadResume('png')" class="dl-option"><span class="dl-fmt-icon">🖼️</span> PNG</button></li>
+                <li role="menuitem"><button onclick="downloadResume('jpg')" class="dl-option"><span class="dl-fmt-icon">🖼️</span> JPG</button></li>
+              </ul>
+            </div>
+            <button class="resume-close-btn" onclick="toggleResume()">✕</button>
+          </div>
         </div>
 
         <!-- Resume Image (clickable for fullscreen) -->
         <div class="resume-img-container">
-          <img src="resume.png" alt="Shreya Sankpal Resume" class="resume-img" onclick="openLightbox()"
+          <img src="resume.png" alt="Shreya Sankpal Resume" class="resume-img" id="resumeImg" onclick="openLightbox()"
             title="Click to view fullscreen" />
           <div class="resume-zoom-hint">🔍 Click image to zoom fullscreen</div>
         </div>
@@ -92,6 +107,20 @@
       <div class="lightbox-content">
         <button class="lightbox-close" onclick="closeLightbox()">✕</button>
         <img src="resume.png" alt="Resume Fullscreen" class="lightbox-img" />
+        <!-- Download button inside lightbox -->
+        <div class="lightbox-download-bar">
+          <div class="download-wrapper" id="lbDownloadWrapper">
+            <button class="download-main-btn lb-dl-btn" id="lbDownloadBtn" onclick="toggleLbDownloadMenu()">
+              <span>⬇ Download As</span>
+              <span class="dl-chevron" id="lbDlChevron">▾</span>
+            </button>
+            <ul class="download-menu" id="lbDownloadMenu" role="menu">
+              <li role="menuitem"><button onclick="downloadResume('pdf')" class="dl-option"><span class="dl-fmt-icon">📄</span> PDF</button></li>
+              <li role="menuitem"><button onclick="downloadResume('png')" class="dl-option"><span class="dl-fmt-icon">🖼️</span> PNG</button></li>
+              <li role="menuitem"><button onclick="downloadResume('jpg')" class="dl-option"><span class="dl-fmt-icon">🖼️</span> JPG</button></li>
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -192,64 +221,347 @@
     </div>
   </section>
 
-  <!-- CERTIFICATIONS SECTION -->
-  <section id="certifications" class="section">
-    <h2 class="section-title">Certifications</h2>
-    <div class="cert-grid">
+  <!-- CERTIFICATIONS SHOWCASE SECTION -->
+  <section id="certifications" class="cert-showcase-section">
 
-      <!-- CARD 1: TKN -->
+    <!-- Section Header -->
+    <div class="cert-showcase-header">
+      <div class="cert-counter-wrapper">
+        <span class="cert-counter-num" id="certCounter">0</span>
+        <span class="cert-counter-label">Certificates Earned</span>
+      </div>
+      <h2 class="cert-showcase-title">Certifications &amp; Achievements<span class="title-underline"></span></h2>
+      <p class="cert-showcase-sub">A snapshot of my verified learning milestones</p>
+    </div>
+
+    <!-- Old flip-card certs (TKN + Contest) -->
+    <h3 class="cert-sub-heading">🏅 Participation Certificates</h3>
+    <div class="cert-grid legacy-cert-grid">
       <div class="cert-card">
         <div class="cert-inner">
-
           <div class="cert-front">
             <img src="TKN.jpg" alt="C Programming Bootcamp Certificate" />
             <div class="cert-front-label">Hover to see details</div>
           </div>
-
           <div class="cert-back">
             <div class="cert-back-content">
               <span class="cert-icon">🏅</span>
               <h3>2-Days C Programming Bootcamp</h3>
               <p class="cert-issuer">The Knowledge Network (TKN)</p>
-              <p class="cert-date">📅 11th & 12th November</p>
-              <p class="cert-desc">
-                Core programming concepts, hands-on coding
-                and logical problem-solving in C language.
-              </p>
+              <p class="cert-date">📅 11th &amp; 12th November</p>
+              <p class="cert-desc">Core programming concepts, hands-on coding and logical problem-solving in C language.</p>
               <span class="cert-badge">✅ Certificate of Participation</span>
             </div>
           </div>
-
         </div>
       </div>
-
-      <!-- CARD 2: contest -->
       <div class="cert-card">
         <div class="cert-inner">
-
           <div class="cert-front">
-            <img src="contest.png" alt="GFG X Nova Programming Contest Certificate" />
+            <img src="contest.png" alt="GFG X Nova Programming Contest" />
             <div class="cert-front-label">Hover to see details</div>
           </div>
-
           <div class="cert-back">
             <div class="cert-back-content">
               <span class="cert-icon">🏆</span>
               <h3>Programming Contest</h3>
               <p class="cert-issuer">GFG X Nova</p>
               <p class="cert-date">📅 12 November 2025</p>
-              <p class="cert-desc">
-                Participated in programming contest held at
-                MIT Academy of Engineering.
-              </p>
+              <p class="cert-desc">Participated in programming contest held at MIT Academy of Engineering.</p>
               <span class="cert-badge">✅ Certificate of Participation</span>
             </div>
           </div>
+        </div>
+      </div>
+    </div>
 
+    <!-- Filter Bar -->
+    <div class="cert-filter-bar" id="certFilterBar">
+      <button class="cert-filter-btn active" data-filter="all" onclick="filterCerts('all', this)">All</button>
+      <button class="cert-filter-btn" data-filter="ai" onclick="filterCerts('ai', this)">AI &amp; Claude</button>
+      <button class="cert-filter-btn" data-filter="python" onclick="filterCerts('python', this)">Python</button>
+    </div>
+
+    <!-- New Showcase Grid -->
+    <div class="new-cert-grid" id="newCertGrid">
+
+      <!-- CARD 1: AI Fluency for Nonprofits — Stamp Reveal -->
+      <div class="nc-card anim-stamp" data-category="ai" data-index="0">
+        <div class="nc-card-inner" style="background:#8fad8f;">
+          <div class="nc-verified-badge">Verified ✓</div>
+          <div class="nc-issuer-badges"><span class="nc-issuer-tag">🤖 Anthropic</span><span class="nc-issuer-tag">💚 GivingTuesday</span></div>
+          <div class="nc-cert-image-wrap">
+            <img src="claude1.png" alt="AI Fluency for Nonprofits" class="nc-cert-img" />
+          </div>
+          <h3 class="nc-title">AI Fluency for Nonprofits</h3>
+          <p class="nc-org">Anthropic × GivingTuesday</p>
+        </div>
+      </div>
+
+      <!-- CARD 2: AI Fluency for Students — Page Flip -->
+      <div class="nc-card anim-pageflip" data-category="ai" data-index="1">
+        <div class="nc-card-inner" style="background:#a9afc7;">
+          <div class="nc-verified-badge">Verified ✓</div>
+          <div class="nc-issuer-badges"><span class="nc-issuer-tag">🤖 Anthropic</span><span class="nc-issuer-tag">🎓 UCC</span><span class="nc-issuer-tag">🎨 Ringling</span></div>
+          <div class="nc-cert-image-wrap">
+            <img src="claude2.png" alt="AI Fluency for Students" class="nc-cert-img" />
+          </div>
+          <h3 class="nc-title">AI Fluency for Students</h3>
+          <p class="nc-org">Anthropic · UCC · Ringling · HEA · National Forum</p>
+        </div>
+      </div>
+
+      <!-- CARD 3: Claude 101 — Typewriter -->
+      <div class="nc-card anim-typewriter" data-category="ai" data-index="2">
+        <div class="nc-card-inner" style="background:#d9d3c3;">
+          <div class="nc-verified-badge dark-badge">Verified ✓</div>
+          <div class="nc-issuer-badges"><span class="nc-issuer-tag dark-tag">🤖 Anthropic</span></div>
+          <div class="nc-cert-image-wrap">
+            <img src="claude3.png" alt="Claude 101" class="nc-cert-img" />
+          </div>
+          <h3 class="nc-title tw-target" data-text="Claude 101"><span class="tw-display"></span><span class="tw-cursor">|</span></h3>
+          <p class="nc-org" style="color:#555;">Anthropic</p>
+        </div>
+      </div>
+
+      <!-- CARD 4: AI Fluency Framework — Grow from Seed -->
+      <div class="nc-card anim-seed" data-category="ai" data-index="3">
+        <div class="nc-card-inner" style="background:#6e8c3f;">
+          <div class="nc-verified-badge">Verified ✓</div>
+          <div class="nc-issuer-badges"><span class="nc-issuer-tag">🤖 Anthropic</span><span class="nc-issuer-tag">🌿 UCC</span><span class="nc-issuer-tag">🎨 Ringling</span></div>
+          <div class="nc-cert-image-wrap">
+            <img src="claude4.png" alt="AI Fluency Framework" class="nc-cert-img" />
+          </div>
+          <h3 class="nc-title">AI Fluency: Framework &amp; Foundations</h3>
+          <p class="nc-org">Anthropic · UCC · Ringling · HEA · National Forum</p>
+        </div>
+      </div>
+
+      <!-- CARD 5: Python Essentials 1 — Slide Up with Shimmer -->
+      <div class="nc-card anim-shimmer" data-category="python" data-index="4">
+        <div class="nc-card-inner python-card">
+          <div class="python-wave-bg"></div>
+          <div class="nc-verified-badge">Verified ✓</div>
+          <div class="nc-issuer-badges"><span class="nc-issuer-tag blue-tag">🌐 Cisco</span><span class="nc-issuer-tag blue-tag">🐍 OpenEDG</span></div>
+          <div class="nc-cert-image-wrap">
+            <img src="python1.png" alt="Python Essentials 1" class="nc-cert-img" />
+          </div>
+          <h3 class="nc-title dark-text">Python Essentials 1</h3>
+          <p class="nc-org dark-text">Cisco Networking Academy × OpenEDG Python Institute</p>
+          <p class="nc-date dark-text">📅 Issued: Apr 07, 2026</p>
+          <div class="shimmer-sweep"></div>
+        </div>
+      </div>
+
+      <!-- CARD 6: Python Essentials 2 — Holographic Tilt -->
+      <div class="nc-card anim-holo" data-category="python" data-index="5" id="holoCard">
+        <div class="nc-card-inner python-card" id="holoCardInner">
+          <div class="python-wave-bg"></div>
+          <div class="holo-overlay" id="holoOverlay"></div>
+          <div class="nc-verified-badge">Verified ✓</div>
+          <div class="nc-issuer-badges"><span class="nc-issuer-tag blue-tag">🌐 Cisco</span><span class="nc-issuer-tag blue-tag">🐍 Python Inst.</span><span class="nc-issuer-tag blue-tag">🏫 MIT AOE</span></div>
+          <div class="nc-cert-image-wrap">
+            <img src="python2.png" alt="Python Essentials 2" class="nc-cert-img" />
+          </div>
+          <h3 class="nc-title dark-text">Python Essentials 2</h3>
+          <p class="nc-org dark-text">Cisco × Python Institute × MIT Academy of Engineering</p>
+          <p class="nc-date dark-text">📅 Completed: 08 Apr 2026</p>
+          <p class="nc-cert-id dark-text">🔑 ID: a52ba4fa-7822-432a-a1a0-f0b47a553694</p>
         </div>
       </div>
 
     </div>
+  </section>
+
+  <!-- SKILLS & TOOLS SECTION -->
+  <section id="skills-tools" class="skills-showcase-section">
+
+    <!-- Header -->
+    <div class="sk-header">
+      <div class="sk-counter-wrapper">
+        <span class="sk-counter-num" id="skillCounter">0</span>
+        <span class="sk-counter-label">Skills &amp; Tools Mastered</span>
+      </div>
+      <h2 class="sk-title">Skills &amp; Tools<span class="sk-title-underline"></span></h2>
+      <p class="sk-subtitle">Technologies I work with daily — certified, explored &amp; actively growing</p>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="sk-filter-bar">
+      <button class="sk-filter-btn active" data-skfilter="all" onclick="filterSkills('all', this)">All</button>
+      <button class="sk-filter-btn" data-skfilter="ai" onclick="filterSkills('ai', this)">🤖 AI Tools</button>
+      <button class="sk-filter-btn" data-skfilter="cloud" onclick="filterSkills('cloud', this)">☁️ Cloud</button>
+      <button class="sk-filter-btn" data-skfilter="dev" onclick="filterSkills('dev', this)">💻 Dev Tools</button>
+      <button class="sk-filter-btn" data-skfilter="certified" onclick="filterSkills('certified', this)">🏅 Certified</button>
+    </div>
+
+    <!-- GROUP 1: AI & Prompt Tools — Cascade Drop -->
+    <div class="sk-group">
+      <h3 class="sk-group-label">🤖 AI &amp; Prompt Tools</h3>
+      <div class="sk-grid" id="skGroupAI">
+
+        <div class="sk-card sk-cascade" data-skcat="ai" data-skcert="gold" data-skidx="0">
+          <div class="sk-card-inner">
+            <span class="sk-emoji">🧠</span>
+            <h4 class="sk-name">Claude AI</h4>
+            <p class="sk-platform">Anthropic</p>
+            <span class="sk-pill gold-pill">✦ Certified</span>
+          </div>
+        </div>
+
+        <div class="sk-card sk-cascade" data-skcat="ai" data-skidx="1">
+          <div class="sk-card-inner">
+            <span class="sk-emoji">✨</span>
+            <h4 class="sk-name">Google Gemini AI</h4>
+            <p class="sk-platform">Google DeepMind</p>
+            <span class="sk-pill blue-pill">AI Tools</span>
+          </div>
+        </div>
+
+        <div class="sk-card sk-cascade" data-skcat="ai" data-skidx="2">
+          <div class="sk-card-inner">
+            <span class="sk-emoji">🪟</span>
+            <h4 class="sk-name">Microsoft Copilot</h4>
+            <p class="sk-platform">Microsoft</p>
+            <span class="sk-pill blue-pill">AI Tools</span>
+          </div>
+        </div>
+
+        <div class="sk-card sk-cascade" data-skcat="ai" data-skidx="3">
+          <div class="sk-card-inner">
+            <span class="sk-emoji">🤗</span>
+            <h4 class="sk-name">Hugging Face</h4>
+            <p class="sk-platform">Model Explorer</p>
+            <span class="sk-pill blue-pill">AI Tools</span>
+          </div>
+        </div>
+
+        <div class="sk-card sk-cascade" data-skcat="ai" data-skcert="gold" data-skidx="4">
+          <div class="sk-card-inner">
+            <span class="sk-emoji">⚡</span>
+            <h4 class="sk-name">Prompt Engineering</h4>
+            <p class="sk-platform">Cross-Platform</p>
+            <span class="sk-pill gold-pill">✦ Expert</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- GROUP 2: Cloud Platforms — Pulse Expand -->
+    <div class="sk-group">
+      <h3 class="sk-group-label">☁️ Cloud Platforms</h3>
+      <div class="sk-grid" id="skGroupCloud">
+
+        <div class="sk-card sk-pulse" data-skcat="cloud" data-skidx="0">
+          <div class="sk-card-inner">
+            <span class="sk-emoji">🔵</span>
+            <h4 class="sk-name">Microsoft Azure</h4>
+            <p class="sk-platform">AZ-900 Fundamentals</p>
+            <span class="sk-pill blue-pill">Cloud</span>
+          </div>
+        </div>
+
+        <div class="sk-card sk-pulse" data-skcat="cloud" data-skidx="1">
+          <div class="sk-card-inner">
+            <span class="sk-emoji">☁️</span>
+            <h4 class="sk-name">Google Cloud</h4>
+            <p class="sk-platform">Essentials Track</p>
+            <span class="sk-pill blue-pill">Cloud</span>
+          </div>
+        </div>
+
+        <div class="sk-card sk-pulse" data-skcat="cloud" data-skidx="2">
+          <div class="sk-card-inner">
+            <span class="sk-emoji">🟦</span>
+            <h4 class="sk-name">IBM Cloud</h4>
+            <p class="sk-platform">Free Tier</p>
+            <span class="sk-pill blue-pill">Cloud</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- GROUP 3: Dev Tools — Slide from Left -->
+    <div class="sk-group">
+      <h3 class="sk-group-label">💻 Dev Tools &amp; Coding</h3>
+      <div class="sk-grid" id="skGroupDev">
+
+        <div class="sk-card sk-slide-left" data-skcat="dev" data-skidx="0">
+          <div class="sk-card-inner">
+            <span class="sk-emoji">🐙</span>
+            <h4 class="sk-name">GitHub Copilot</h4>
+            <p class="sk-platform">GitHub Education Pack</p>
+            <span class="sk-pill blue-pill">Dev Tools</span>
+          </div>
+        </div>
+
+        <div class="sk-card sk-slide-left" data-skcat="dev" data-skidx="1">
+          <div class="sk-card-inner">
+            <span class="sk-emoji">📓</span>
+            <h4 class="sk-name">Jupyter Notebooks</h4>
+            <p class="sk-platform">Python / Data Science</p>
+            <span class="sk-pill blue-pill">Dev Tools</span>
+          </div>
+        </div>
+
+        <div class="sk-card sk-slide-left" data-skcat="dev" data-skidx="2">
+          <div class="sk-card-inner">
+            <span class="sk-emoji">🔷</span>
+            <h4 class="sk-name">VS Code + AI Ext.</h4>
+            <p class="sk-platform">Microsoft</p>
+            <span class="sk-pill blue-pill">Dev Tools</span>
+          </div>
+        </div>
+
+        <div class="sk-card sk-slide-left" data-skcat="dev" data-skcert="gold" data-skidx="3">
+          <div class="sk-card-inner">
+            <span class="sk-emoji">🗄️</span>
+            <h4 class="sk-name">MySQL</h4>
+            <p class="sk-platform">Database</p>
+            <span class="sk-pill gold-pill">✦ On Resume</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- GROUP 4: Certifications & Badges — Flip Reveal -->
+    <div class="sk-group">
+      <h3 class="sk-group-label">🏅 Certifications &amp; Badges</h3>
+      <div class="sk-grid" id="skGroupCert">
+
+        <div class="sk-card sk-flip-reveal" data-skcat="certified" data-skcert="gold" data-skidx="0">
+          <div class="sk-card-inner">
+            <span class="sk-emoji">🌐</span>
+            <h4 class="sk-name">Google Digital Garage</h4>
+            <p class="sk-platform">Google — Free Certificate</p>
+            <span class="sk-pill gold-pill">✦ Certified</span>
+          </div>
+        </div>
+
+        <div class="sk-card sk-flip-reveal" data-skcat="certified" data-skcert="gold" data-skidx="1">
+          <div class="sk-card-inner">
+            <span class="sk-emoji">🏆</span>
+            <h4 class="sk-name">IBM SkillsBuild AI</h4>
+            <p class="sk-platform">IBM — AI Badge</p>
+            <span class="sk-pill gold-pill">✦ Certified</span>
+          </div>
+        </div>
+
+        <div class="sk-card sk-flip-reveal" data-skcat="certified" data-skidx="2">
+          <div class="sk-card-inner">
+            <span class="sk-emoji">📋</span>
+            <h4 class="sk-name">Notion AI</h4>
+            <p class="sk-platform">Notion</p>
+            <span class="sk-pill blue-pill">Certified</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
   </section>
 
   <!-- CONTACT SECTION -->
